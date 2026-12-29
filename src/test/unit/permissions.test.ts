@@ -10,6 +10,7 @@ describe('canUploadSpeciesImages', () => {
       'Taxonomista Sênior',
       'Gestor de Acervo',
       'Taxonomista de Campo',
+      'Colaborador de Plantio',
       'Consulente',
     ];
 
@@ -46,6 +47,7 @@ describe('canUploadSpeciesImages', () => {
     const nonGlobalRoles: UserRole[] = [
       'Gestor de Acervo',
       'Taxonomista de Campo',
+      'Colaborador de Plantio',
       'Consulente',
     ];
 

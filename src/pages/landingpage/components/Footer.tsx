@@ -47,6 +47,11 @@ export function Footer() {
                   Morfologia
                 </Link>
               </li>
+              <li>
+                <Link to="/vizinhanca-verde" className="text-forest-400 hover:text-white transition-colors">
+                  Vizinhança Verde
+                </Link>
+              </li>
             </ul>
           </div>
 

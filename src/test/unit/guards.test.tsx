@@ -214,6 +214,7 @@ describe('Route Guards', () => {
       'Taxonomista Sênior',
       'Gestor de Acervo',
       'Taxonomista de Campo',
+      'Colaborador de Plantio',
     ])('com sessão válida e role "%s" deve renderizar o children normalmente', (role) => {
       mockUseAuth.mockReturnValue({
         session: { user: { id: '123' } },
@@ -261,6 +262,7 @@ describe('Route Guards', () => {
         'Gestor de Acervo',
         'Taxonomista Sênior',
         'Taxonomista de Campo',
+        'Colaborador de Plantio',
         'Consulente',
       ])('com role "%s" não deve renderizar o children e deve redirecionar', (role) => {
         mockUseAuth.mockReturnValue({

@@ -178,6 +178,7 @@ describe('AuthContext', () => {
     it.each<UserRole>([
       'Taxonomista Sênior',
       'Taxonomista de Campo',
+      'Colaborador de Plantio',
       'Consulente',
     ])('isAdmin deve ser false para o role "%s"', async (role) => {
       mockSupabaseResponse('profiles', 'single', {

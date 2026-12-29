@@ -8,6 +8,7 @@ import {
     getRoleLevel,
     hasMinLevel,
     isGlobalRole,
+    isProjectlessRole,
     isUserRole,
     ROLES_CONFIG,
     ROLES_LIST,
@@ -111,11 +112,19 @@ export default function Users() {
 
     // TAREFA 3: Verifica se um cargo pode ser selecionado
     // Regra: Só pode selecionar cargos com nível MAIOR que o seu
+    // Gestor de Acervo não pode atribuir 'Colaborador de Plantio'
     const isRoleDisabled = (roleValue: UserRole): boolean => {
+        if (roleValue === 'Colaborador de Plantio' && myLevel > 2) {
+            return true;
+        }
         const targetLevel = getRoleLevel(roleValue);
         // Só pode atribuir cargos de nível MAIOR (número maior = menos poder)
         return targetLevel <= myLevel;
     };
+
+    const assignableRoles = ROLES_LIST.filter(
+        (role) => !(role.value === 'Colaborador de Plantio' && myLevel > 2)
+    );
 
     // TAREFA 4: Cores de badge baseadas em ROLES_CONFIG
     const getRoleBadgeStyle = (role?: string | null) => {
@@ -223,12 +232,17 @@ export default function Users() {
             return;
         }
 
+        if (editRole === 'Colaborador de Plantio' && myLevel > 2) {
+            showToast('Somente Curadores e Coordenadores podem atribuir Colaborador de Plantio.', 'error');
+            return;
+        }
+
         setEditLoading(true);
         try {
             const updateData: { role: UserRole; local_id: number | null } = {
                 role: editRole,
-                // TAREFA 3: Cargos globais e Consulente SEMPRE têm local_id = null
-                local_id: (isGlobalRole(editRole) || editRole === 'Consulente') ? null : (editProjectId ? Number(editProjectId) : null)
+                // Cargos globais, Colaborador de Plantio e Consulente SEMPRE têm local_id = null
+                local_id: isProjectlessRole(editRole) ? null : (editProjectId ? Number(editProjectId) : null)
             };
 
             const { error } = await supabase
@@ -577,7 +591,7 @@ export default function Users() {
                                     className={`w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-forest-500 outline-none bg-white ${isReadOnly ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 >
                                     <option value="">Selecione um cargo</option>
-                                    {ROLES_LIST.map((role) => {
+                                    {assignableRoles.map((role) => {
                                         const disabled = isRoleDisabled(role.value);
                                         return (
                                             <option
@@ -602,15 +616,15 @@ export default function Users() {
                                         {editRole === 'Gestor de Acervo' && <span className="text-red-500">*</span>}
                                     </label>
                                     <select
-                                        value={(isGlobalRole(editRole) || editRole === 'Consulente') ? '' : (editProjectId || '')}
+                                        value={isProjectlessRole(editRole) ? '' : (editProjectId || '')}
                                         onChange={(e) => setEditProjectId(e.target.value || null)}
-                                        disabled={isReadOnly || isGlobalRole(editRole) || editRole === 'Consulente'}
-                                        className={`w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-forest-500 outline-none bg-white ${(isReadOnly || isGlobalRole(editRole) || editRole === 'Consulente') ? 'opacity-50 cursor-not-allowed bg-gray-50' : ''}`}
+                                        disabled={isReadOnly || isProjectlessRole(editRole)}
+                                        className={`w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-forest-500 outline-none bg-white ${(isReadOnly || isProjectlessRole(editRole)) ? 'opacity-50 cursor-not-allowed bg-gray-50' : ''}`}
                                     >
                                         <option value="">
-                                            {isGlobalRole(editRole) ? '🌐 Global (Veridia Saber)' : editRole === 'Consulente' ? 'Sem vínculo com projeto' : 'Selecione um local'}
+                                            {isGlobalRole(editRole) ? '🌐 Global (Veridia Saber)' : (editRole === 'Consulente' || editRole === 'Colaborador de Plantio') ? 'Sem vínculo com projeto' : 'Selecione um local'}
                                         </option>
-                                        {!isGlobalRole(editRole) && editRole !== 'Consulente' && projects.map((project) => (
+                                        {!isProjectlessRole(editRole) && projects.map((project) => (
                                             <option key={project.id} value={project.id}>
                                                 {project.nome}
                                             </option>

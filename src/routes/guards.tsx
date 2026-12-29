@@ -61,6 +61,12 @@ export function PrivateRoute({ children }: { children: React.ReactNode }) {
         >
           Voltar para Login
         </button>
+        <a
+          href='/participar-vizinhanca-verde'
+          className='text-sm text-forest-800 hover:text-forest-900 underline transition-colors'
+        >
+          Quer participar do Vizinhança Verde? Solicitar acesso como Colaborador de Plantio
+        </a>
       </div>
     );
   }

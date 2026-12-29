@@ -120,6 +120,7 @@ export interface UseOverviewStatsReturn {
     isLocalAdmin: boolean;
     isSenior: boolean;
     isFieldTaxonomist: boolean;
+    isPlantingCollaborator: boolean;
 
     // Global stats
     stats: GlobalStats;
@@ -151,7 +152,7 @@ export interface UseOverviewStatsReturn {
  * @description Hook central do dashboard (Overview) que muda drasticamente a query e retorno baseado na Hierarchy Role do usuário.
  *
  * @returns {UseOverviewStatsReturn} Permissões computadas e blocos de dados de dashboard:
- *   - Roles: `isGlobalAdmin`, `isLocalAdmin`, `isSenior`, `isFieldTaxonomist`
+ *   - Roles: `isGlobalAdmin`, `isLocalAdmin`, `isSenior`, `isFieldTaxonomist`, `isPlantingCollaborator`
  *   - Stats: `stats` gerais/projetos
  *   - Senior/Global: `recentLogs` e `recentWork`
  *   - Específicos Locais: `projectData`, `localStats`, `recentLocalSpecies`
@@ -167,6 +168,7 @@ export function useOverviewStats(): UseOverviewStatsReturn {
     const isLocalAdmin = profile?.role === 'Gestor de Acervo';
     const isSenior = profile?.role === 'Taxonomista Sênior';
     const isFieldTaxonomist = profile?.role === 'Taxonomista de Campo';
+    const isPlantingCollaborator = profile?.role === 'Colaborador de Plantio';
 
     // Global stats
     const [stats, setStats] = useState<GlobalStats>({
@@ -510,6 +512,7 @@ export function useOverviewStats(): UseOverviewStatsReturn {
         isLocalAdmin,
         isSenior,
         isFieldTaxonomist,
+        isPlantingCollaborator,
         stats,
         recentLogs,
         recentWork,

@@ -106,6 +106,20 @@ describe('useOverviewStats — Classificação de roles', () => {
     expect(result.current.isSenior).toBe(false);
   });
 
+  it('Colaborador de Plantio → isPlantingCollaborator: true e nenhum supabase.from é chamado', async () => {
+    currentProfile = { id: 'colab1', role: 'Colaborador de Plantio', local_id: null };
+    const { result } = renderHook(() => useOverviewStats());
+
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(supabase.from).not.toHaveBeenCalled();
+    expect(result.current.isPlantingCollaborator).toBe(true);
+    expect(result.current.isGlobalAdmin).toBe(false);
+    expect(result.current.isLocalAdmin).toBe(false);
+    expect(result.current.isSenior).toBe(false);
+    expect(result.current.isFieldTaxonomist).toBe(false);
+  });
+
   it('Consulente → nenhum supabase.from é chamado e todas as flags de papel são false', async () => {
     currentProfile = { id: 'consulente1', role: 'Consulente', local_id: null };
     const { result } = renderHook(() => useOverviewStats());
@@ -117,6 +131,7 @@ describe('useOverviewStats — Classificação de roles', () => {
     expect(result.current.isLocalAdmin).toBe(false);
     expect(result.current.isSenior).toBe(false);
     expect(result.current.isFieldTaxonomist).toBe(false);
+    expect(result.current.isPlantingCollaborator).toBe(false);
   });
 });
 

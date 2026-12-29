@@ -25,6 +25,7 @@ export type Database = {
           session_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           app_version?: string | null
           created_at?: string | null
@@ -61,6 +62,7 @@ export type Database = {
           table_name: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action?: string | null
           action_type: string
@@ -104,6 +106,123 @@ export type Database = {
           },
         ]
       }
+      bioma_especies: {
+        Row: {
+          adequada_calcada: boolean
+          adequada_sob_fiacao: boolean
+          bioma_id: number
+          created_at: string
+          distancia_minima_poste: string | null
+          especie_id: string
+          id: number
+          ordem: number
+          porte: string | null
+          recomendacao_plantio: string | null
+          tipo_raiz: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          adequada_calcada?: boolean
+          adequada_sob_fiacao?: boolean
+          bioma_id: number
+          created_at?: string
+          distancia_minima_poste?: string | null
+          especie_id: string
+          id?: number
+          ordem?: number
+          porte?: string | null
+          recomendacao_plantio?: string | null
+          tipo_raiz?: string | null
+        }
+        Update: {
+          adequada_calcada?: boolean
+          adequada_sob_fiacao?: boolean
+          bioma_id?: number
+          created_at?: string
+          distancia_minima_poste?: string | null
+          especie_id?: string
+          id?: number
+          ordem?: number
+          porte?: string | null
+          recomendacao_plantio?: string | null
+          tipo_raiz?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bioma_especies_bioma_id_fkey"
+            columns: ["bioma_id"]
+            isOneToOne: false
+            referencedRelation: "biomas_vizinhanca"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bioma_especies_especie_id_fkey"
+            columns: ["especie_id"]
+            isOneToOne: false
+            referencedRelation: "especie"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bioma_especies_especie_id_fkey"
+            columns: ["especie_id"]
+            isOneToOne: false
+            referencedRelation: "view_pendentes_oficial"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      biomas_vizinhanca: {
+        Row: {
+          bibliografia: string | null
+          como_plantar: string | null
+          created_at: string
+          created_by: string | null
+          cuidados_plantio: string | null
+          id: number
+          imagem_capa: string | null
+          legislacao_orientacoes: string | null
+          nome: string
+          ordem: number
+          publicado: boolean
+          resumo: string | null
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bibliografia?: string | null
+          como_plantar?: string | null
+          created_at?: string
+          created_by?: string | null
+          cuidados_plantio?: string | null
+          id?: number
+          imagem_capa?: string | null
+          legislacao_orientacoes?: string | null
+          nome: string
+          ordem?: number
+          publicado?: boolean
+          resumo?: string | null
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          bibliografia?: string | null
+          como_plantar?: string | null
+          created_at?: string
+          created_by?: string | null
+          cuidados_plantio?: string | null
+          id?: number
+          imagem_capa?: string | null
+          legislacao_orientacoes?: string | null
+          nome?: string
+          ordem?: number
+          publicado?: boolean
+          resumo?: string | null
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       colecao_imagens: {
         Row: {
           created_at: string
@@ -111,6 +230,7 @@ export type Database = {
           planta_colecao_id: string
           url_imagem: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -143,6 +263,7 @@ export type Database = {
           nome_colecao: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           descricao?: string | null
@@ -179,6 +300,7 @@ export type Database = {
           orgao: string
           titulo: string
         }
+        ComputedFields: never
         Insert: {
           conteudo?: string | null
           id?: number
@@ -216,6 +338,7 @@ export type Database = {
           nome_cientifico: string
           nome_popular: string | null
         }
+        ComputedFields: never
         Insert: {
           autor?: string | null
           codigo_vs: string
@@ -309,6 +432,7 @@ export type Database = {
           tombo_codigo: string
           tombo_num: number
         }
+        ComputedFields: never
         Insert: {
           coletor?: string | null
           created_at?: string
@@ -400,6 +524,7 @@ export type Database = {
           notas_projeto: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -457,6 +582,7 @@ export type Database = {
           nome: string
           uf: string
         }
+        ComputedFields: never
         Insert: {
           id: number
           nome: string
@@ -487,6 +613,7 @@ export type Database = {
           imagem_thumbnail: string | null
           link_referencia: string | null
         }
+        ComputedFields: never
         Insert: {
           autoria_taxonomica?: string | null
           caracteristicas?: string | null
@@ -541,6 +668,7 @@ export type Database = {
           observacao: string | null
           tipo: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           familia_id: string
@@ -587,6 +715,7 @@ export type Database = {
           url_micro: string | null
           url_thumbnail: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creditos?: string | null
@@ -680,6 +809,7 @@ export type Database = {
           logo_url: string | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -713,6 +843,7 @@ export type Database = {
           sigla: string | null
           tipo: string | null
         }
+        ComputedFields: never
         Insert: {
           cidade?: string | null
           contato?: string | null
@@ -765,6 +896,7 @@ export type Database = {
           id: number
           nome: string
         }
+        ComputedFields: never
         Insert: {
           estado_id: number
           id: number
@@ -795,7 +927,7 @@ export type Database = {
           estado_id: number | null
           familia_custom: string | null
           familia_id: string | null
-          fotos: Json
+          fotos: NonNullable<Json>
           id: string
           institution_id: string | null
           latitude: number | null
@@ -804,6 +936,7 @@ export type Database = {
           nome_popular: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           anotacoes?: string | null
           colecao_id: string
@@ -813,7 +946,7 @@ export type Database = {
           estado_id?: number | null
           familia_custom?: string | null
           familia_id?: string | null
-          fotos?: Json
+          fotos?: NonNullable<Json>
           id?: string
           institution_id?: string | null
           latitude?: number | null
@@ -831,7 +964,7 @@ export type Database = {
           estado_id?: number | null
           familia_custom?: string | null
           familia_id?: string | null
-          fotos?: Json
+          fotos?: NonNullable<Json>
           id?: string
           institution_id?: string | null
           latitude?: number | null
@@ -878,6 +1011,151 @@ export type Database = {
           },
         ]
       }
+      plantios_vizinhanca: {
+        Row: {
+          bairro: string
+          bioma_id: number | null
+          created_at: string
+          created_by: string | null
+          data_plantio: string
+          especie_id: string
+          estado_id: number
+          id: number
+          latitude: number
+          longitude: number
+          moderado_em: string | null
+          moderado_por: string | null
+          motivo_rejeicao: string | null
+          municipio_id: number
+          observacoes: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bairro: string
+          bioma_id?: number | null
+          created_at?: string
+          created_by?: string | null
+          data_plantio?: string
+          especie_id: string
+          estado_id: number
+          id?: number
+          latitude: number
+          longitude: number
+          moderado_em?: string | null
+          moderado_por?: string | null
+          motivo_rejeicao?: string | null
+          municipio_id: number
+          observacoes?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          bairro?: string
+          bioma_id?: number | null
+          created_at?: string
+          created_by?: string | null
+          data_plantio?: string
+          especie_id?: string
+          estado_id?: number
+          id?: number
+          latitude?: number
+          longitude?: number
+          moderado_em?: string | null
+          moderado_por?: string | null
+          motivo_rejeicao?: string | null
+          municipio_id?: number
+          observacoes?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plantios_vizinhanca_bioma_id_fkey"
+            columns: ["bioma_id"]
+            isOneToOne: false
+            referencedRelation: "biomas_vizinhanca"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plantios_vizinhanca_especie_id_fkey"
+            columns: ["especie_id"]
+            isOneToOne: false
+            referencedRelation: "especie"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plantios_vizinhanca_especie_id_fkey"
+            columns: ["especie_id"]
+            isOneToOne: false
+            referencedRelation: "view_pendentes_oficial"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plantios_vizinhanca_estado_id_fkey"
+            columns: ["estado_id"]
+            isOneToOne: false
+            referencedRelation: "estados"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plantios_vizinhanca_municipio_id_fkey"
+            columns: ["municipio_id"]
+            isOneToOne: false
+            referencedRelation: "municipios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      plantios_vizinhanca_imagens: {
+        Row: {
+          created_at: string
+          id: string
+          ordem: number
+          plantio_id: number
+          tamanho_micro: number | null
+          tamanho_original: number | null
+          tamanho_thumbnail: number | null
+          url_imagem: string
+          url_micro: string | null
+          url_thumbnail: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ordem?: number
+          plantio_id: number
+          tamanho_micro?: number | null
+          tamanho_original?: number | null
+          tamanho_thumbnail?: number | null
+          url_imagem: string
+          url_micro?: string | null
+          url_thumbnail?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ordem?: number
+          plantio_id?: number
+          tamanho_micro?: number | null
+          tamanho_original?: number | null
+          tamanho_thumbnail?: number | null
+          url_imagem?: string
+          url_micro?: string | null
+          url_thumbnail?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plantios_vizinhanca_imagens_plantio_id_fkey"
+            columns: ["plantio_id"]
+            isOneToOne: false
+            referencedRelation: "plantios_vizinhanca"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -890,6 +1168,7 @@ export type Database = {
           role: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -939,7 +1218,7 @@ export type Database = {
       relatorios_periodicos: {
         Row: {
           ano: number
-          dados: Json
+          dados: NonNullable<Json>
           gerado_em: string
           id: number
           periodo_fim: string
@@ -947,9 +1226,10 @@ export type Database = {
           periodo_label: string
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           ano: number
-          dados: Json
+          dados: NonNullable<Json>
           gerado_em?: string
           id?: never
           periodo_fim: string
@@ -959,7 +1239,7 @@ export type Database = {
         }
         Update: {
           ano?: number
-          dados?: Json
+          dados?: NonNullable<Json>
           gerado_em?: string
           id?: never
           periodo_fim?: string
@@ -969,6 +1249,64 @@ export type Database = {
         }
         Relationships: []
       }
+      solicitacoes_colaborador: {
+        Row: {
+          analisado_em: string | null
+          analisado_por: string | null
+          bairro: string
+          created_at: string
+          estado_id: number
+          id: number
+          motivacao: string
+          motivo_recusa: string | null
+          municipio_id: number
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          analisado_em?: string | null
+          analisado_por?: string | null
+          bairro: string
+          created_at?: string
+          estado_id: number
+          id?: number
+          motivacao: string
+          motivo_recusa?: string | null
+          municipio_id: number
+          status?: string
+          user_id: string
+        }
+        Update: {
+          analisado_em?: string | null
+          analisado_por?: string | null
+          bairro?: string
+          created_at?: string
+          estado_id?: number
+          id?: number
+          motivacao?: string
+          motivo_recusa?: string | null
+          municipio_id?: number
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solicitacoes_colaborador_estado_id_fkey"
+            columns: ["estado_id"]
+            isOneToOne: false
+            referencedRelation: "estados"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitacoes_colaborador_municipio_id_fkey"
+            columns: ["municipio_id"]
+            isOneToOne: false
+            referencedRelation: "municipios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       storage_limpeza_pendente: {
         Row: {
           created_at: string
@@ -977,6 +1315,7 @@ export type Database = {
           tipo: string
           valor: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -1000,6 +1339,7 @@ export type Database = {
           active_users: number | null
           date: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       analytics_events_summary: {
@@ -1008,6 +1348,7 @@ export type Database = {
           event_type: string | null
           unique_users: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       especime: {
@@ -1030,6 +1371,7 @@ export type Database = {
           nome_popular_local: string | null
           numero_coletor: string | null
         }
+        ComputedFields: never
         Insert: {
           coletor?: string | null
           created_at?: string | null
@@ -1112,6 +1454,7 @@ export type Database = {
           total_especies: number | null
           total_familias: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       user_roles_display: {
@@ -1123,6 +1466,7 @@ export type Database = {
           local_id: number | null
           role: string | null
         }
+        ComputedFields: never
         Insert: {
           cargo_display?: never
           email?: string | null
@@ -1173,6 +1517,7 @@ export type Database = {
           nome_cientifico: string | null
           nome_popular: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by_institution_id?: string | null
@@ -1224,6 +1569,14 @@ export type Database = {
       }
     }
     Functions: {
+      analisar_solicitacao_colaborador: {
+        Args: {
+          p_aprovar: boolean
+          p_motivo_recusa?: string
+          p_solicitacao_id: number
+        }
+        Returns: Json
+      }
       buscar_botanica: {
         Args: { termo_busca: string; tipo_filtro: string }
         Returns: {
@@ -1255,10 +1608,19 @@ export type Database = {
         Args: { p_fim: string; p_inicio: string }
         Returns: Json
       }
-      fn_gerar_relatorios_periodicos: { Args: never; Returns: undefined }
-      fn_limpar_audit_logs_antigos: { Args: never; Returns: undefined }
+      fn_gerar_relatorios_periodicos: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      fn_limpar_audit_logs_antigos: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       fn_somar_dados_relatorios: { Args: { p_ids: number[] }; Returns: Json }
-      get_my_institution_id: { Args: never; Returns: string }
+      get_my_institution_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_profile_names: {
         Args: { p_ids: string[] }
         Returns: {
@@ -1267,10 +1629,13 @@ export type Database = {
         }[]
       }
       get_role_level: { Args: { role_name: string }; Returns: number }
-      get_user_local_id: { Args: never; Returns: number }
-      get_user_role: { Args: never; Returns: string }
-      is_global_admin: { Args: never; Returns: boolean }
-      is_global_taxonomist: { Args: never; Returns: boolean }
+      get_user_local_id: { Args: Record<PropertyKey, never>; Returns: number }
+      get_user_role: { Args: Record<PropertyKey, never>; Returns: string }
+      is_global_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_global_taxonomist: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_local_manager_of: {
         Args: { target_local_id: number }
         Returns: boolean
@@ -1279,8 +1644,20 @@ export type Database = {
         Args: { target_local_id: number }
         Returns: boolean
       }
-      is_staff: { Args: never; Returns: boolean }
-      is_super_admin: { Args: never; Returns: boolean }
+      is_planting_collaborator: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      moderar_plantio_vizinhanca: {
+        Args: {
+          p_motivo_rejeicao?: string
+          p_plantio_id: number
+          p_status: string
+        }
+        Returns: Json
+      }
       rebaixar_membro_projeto: {
         Args: { p_user_id: string }
         Returns: undefined

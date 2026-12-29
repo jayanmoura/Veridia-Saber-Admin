@@ -1,6 +1,7 @@
 import { RouterProvider, createBrowserRouter, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { adminRouter } from './routes';
+import { isPublicPathname } from './routes/publicPath';
 import { lazy, useEffect, useRef } from 'react';
 import { useVersionCheck } from './hooks/useVersionCheck';
 
@@ -19,6 +20,7 @@ const DetalhesLocal = lazy(() => import('./pages/landingpage/DetalhesLocal'));
 const DetalhesEspecimeLocal = lazy(() => import('./pages/landingpage/DetalhesEspecimeLocal'));
 const MorfologiaPage = lazy(() => import('./pages/landingpage/MorfologiaPage'));
 const MorfologiaOrgaoPage = lazy(() => import('./pages/landingpage/MorfologiaOrgaoPage'));
+const VizinhancaVerdePage = lazy(() => import('./pages/landingpage/VizinhancaVerdePage'));
 const SobrePage = lazy(() => import('./pages/landingpage/SobrePage'));
 const CriadorPage = lazy(() => import('./pages/landingpage/CriadorPage'));
 
@@ -122,6 +124,14 @@ const publicRouter = createBrowserRouter([
     element: <MorfologiaOrgaoPage />,
   },
   {
+    path: '/vizinhanca-verde',
+    element: <VizinhancaVerdePage />,
+  },
+  {
+    path: '/vizinhanca-verde/:slug',
+    element: <VizinhancaVerdePage />,
+  },
+  {
     path: '/sobre',
     element: <SobrePage />,
   },
@@ -181,22 +191,7 @@ function App() {
   // - If on landing domain AND NOT accessing /admin/* → show landing page
   // - If on localhost AND pathname matches a public route → show landing page (for testing)
   // - Otherwise → show admin panel
-  const isPublicPath = 
-    window.location.pathname === '/' ||
-    window.location.pathname === '/home' || 
-    window.location.pathname.startsWith('/catalogo') || 
-    window.location.pathname.startsWith('/familias') || 
-    window.location.pathname.startsWith('/familias-catalogo') || 
-    window.location.pathname.startsWith('/locais-publico') || 
-    window.location.pathname.startsWith('/morfologia') || 
-    window.location.pathname === '/sobre' || 
-    window.location.pathname === '/criador' || 
-    window.location.pathname === '/privacidade' || 
-    window.location.pathname === '/politica' || 
-    window.location.pathname === '/termos' || 
-    window.location.pathname === '/isencao' || 
-    window.location.pathname === '/disclaimer' ||
-    window.location.pathname === '/email-confirmed';
+  const isPublicPath = isPublicPathname(window.location.pathname);
 
   const showLandingPage = !isOAuthCallback && ((isLandingDomain && !isAdminRoute) || (isLocalhost && isPublicPath));
 

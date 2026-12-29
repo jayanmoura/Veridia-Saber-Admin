@@ -73,6 +73,7 @@ export function Navbar() {
 
           <Link to="/locais-publico" className="hover:text-forest-900 transition-colors">Locais</Link>
           <Link to="/morfologia" className="hover:text-forest-900 transition-colors">Morfologia</Link>
+          <Link to="/vizinhanca-verde" className="hover:text-forest-900 transition-colors">Vizinhança Verde</Link>
           <Link to="/sobre" className="hover:text-forest-900 transition-colors">Sobre</Link>
 
           {/* Botões de Alto Contraste e Entrar (Desktop) */}
@@ -133,6 +134,7 @@ export function Navbar() {
             <div className="border-t border-forest-200 my-1"></div>
             <Link to="/locais-publico" onClick={() => setIsMenuOpen(false)} className="hover:text-forest-900 py-1">Locais</Link>
             <Link to="/morfologia" onClick={() => setIsMenuOpen(false)} className="hover:text-forest-900 py-1">Morfologia</Link>
+            <Link to="/vizinhanca-verde" onClick={() => setIsMenuOpen(false)} className="hover:text-forest-900 py-1">Vizinhança Verde</Link>
             <Link to="/sobre" onClick={() => setIsMenuOpen(false)} className="hover:text-forest-900 py-1">Sobre</Link>
 
             {/* Acessibilidade - Alto Contraste (Mobile) */}

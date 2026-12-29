@@ -4,6 +4,7 @@ import {
   canManage,
   hasMinLevel,
   getRoleConfig,
+  isProjectlessRole,
   ROLES_LIST,
 } from '../../types/auth';
 
@@ -31,16 +32,20 @@ describe('getRoleLevel', () => {
     expect(getRoleLevel('Taxonomista de Campo')).toBe(5);
   });
 
-  it('retorna 6 para Consulente', () => {
-    expect(getRoleLevel('Consulente')).toBe(6);
+  it('retorna 6 para Colaborador de Plantio', () => {
+    expect(getRoleLevel('Colaborador de Plantio')).toBe(6);
   });
 
-  it('retorna 6 para null (fallback de menor nivel)', () => {
-    expect(getRoleLevel(null)).toBe(6);
+  it('retorna 7 para Consulente', () => {
+    expect(getRoleLevel('Consulente')).toBe(7);
   });
 
-  it('retorna 6 para undefined (fallback de menor nivel)', () => {
-    expect(getRoleLevel(undefined)).toBe(6);
+  it('retorna 7 para null (fallback de menor nivel)', () => {
+    expect(getRoleLevel(null)).toBe(7);
+  });
+
+  it('retorna 7 para undefined (fallback de menor nivel)', () => {
+    expect(getRoleLevel(undefined)).toBe(7);
   });
 });
 
@@ -52,8 +57,12 @@ describe('canManage', () => {
     expect(canManage('Curador Mestre', 'Coordenador Científico')).toBe(true);
   });
 
-  it('Curador Mestre gerencia Consulente (1 < 6)', () => {
+  it('Curador Mestre gerencia Consulente (1 < 7)', () => {
     expect(canManage('Curador Mestre', 'Consulente')).toBe(true);
+  });
+
+  it('Curador Mestre gerencia Colaborador de Plantio (1 < 6)', () => {
+    expect(canManage('Curador Mestre', 'Colaborador de Plantio')).toBe(true);
   });
 
   it('Gestor de Acervo gerencia Taxonomista de Campo (4 < 5)', () => {
@@ -64,7 +73,11 @@ describe('canManage', () => {
     expect(canManage('Gestor de Acervo', 'Taxonomista Sênior')).toBe(false);
   });
 
-  it('Consulente NÃO gerencia outro Consulente (mesmo nível: 6 não é < 6)', () => {
+  it('Colaborador de Plantio gerencia Consulente (6 < 7)', () => {
+    expect(canManage('Colaborador de Plantio', 'Consulente')).toBe(true);
+  });
+
+  it('Consulente NÃO gerencia outro Consulente (mesmo nível: 7 não é < 7)', () => {
     expect(canManage('Consulente', 'Consulente')).toBe(false);
   });
 
@@ -72,11 +85,11 @@ describe('canManage', () => {
     expect(canManage('Taxonomista de Campo', 'Curador Mestre')).toBe(false);
   });
 
-  it('null NÃO gerencia Consulente (nível 6 não é < 6)', () => {
+  it('null NÃO gerencia Consulente (nível 7 não é < 7)', () => {
     expect(canManage(null, 'Consulente')).toBe(false);
   });
 
-  it('Curador Mestre gerencia usuário sem role (1 < 6 do fallback)', () => {
+  it('Curador Mestre gerencia usuário sem role (1 < 7 do fallback)', () => {
     expect(canManage('Curador Mestre', null)).toBe(true);
   });
 });
@@ -93,7 +106,7 @@ describe('hasMinLevel', () => {
     expect(hasMinLevel('Taxonomista Sênior', 4)).toBe(true);
   });
 
-  it('Gestor de Acervo (nível 4) passa no minLevel 4 — limite exato (4 ≤ 4)', () => {
+  it('Gestor de Acervo (nível 4) passa no minLevel 4 - limite exato (4 <= 4)', () => {
     expect(hasMinLevel('Gestor de Acervo', 4)).toBe(true);
   });
 
@@ -101,18 +114,27 @@ describe('hasMinLevel', () => {
     expect(hasMinLevel('Taxonomista de Campo', 4)).toBe(false);
   });
 
-  it('Consulente (nível 6) NÃO passa no minLevel 4 (6 > 4)', () => {
+  it('Colaborador de Plantio (nível 6) NÃO passa no minLevel 4 (6 > 4)', () => {
+    expect(hasMinLevel('Colaborador de Plantio', 4)).toBe(false);
+  });
+
+  it('Consulente (nível 7) NÃO passa no minLevel 4 (7 > 4)', () => {
     expect(hasMinLevel('Consulente', 4)).toBe(false);
   });
 
-  it('null NÃO passa no minLevel 4 (fallback nível 6 > 4)', () => {
+  it('null NÃO passa no minLevel 4 (fallback nível 7 > 4)', () => {
     expect(hasMinLevel(null, 4)).toBe(false);
+  });
+
+  it('fallback padrão de minLevel é 7', () => {
+    expect(hasMinLevel(null)).toBe(true);
+    expect(hasMinLevel('Consulente')).toBe(true);
   });
 
   it('regra de acesso à página Users: Taxonomista Sênior é bloqueado mesmo passando no hasMinLevel', () => {
     const role = 'Taxonomista Sênior';
-    const passesMinLevel = hasMinLevel(role, 4);       // true (nível 3 ≤ 4)
-    const blockedByLevelRule = getRoleLevel(role) === 3; // true — nível 3 é excluído
+    const passesMinLevel = hasMinLevel(role, 4);       // true (nível 3 <= 4)
+    const blockedByLevelRule = getRoleLevel(role) === 3; // true - nível 3 é excluído
 
     // hasMinLevel retorna true, mas a regra composta exclui nível 3 e 5
     const canAccessUsersPage =
@@ -136,16 +158,47 @@ describe('getRoleConfig', () => {
     expect(config.isGlobal).toBe(true);
   });
 
+  it('retorna config com level 6 e isGlobal false para Colaborador de Plantio', () => {
+    const config = getRoleConfig('Colaborador de Plantio');
+    expect(config.level).toBe(6);
+    expect(config.isGlobal).toBe(false);
+    expect(config.color).toBe('#1a3a1f');
+    expect(config.bgColor).toBe('#dcebe0');
+  });
+
   it('retorna config de Consulente como fallback para null', () => {
     const config = getRoleConfig(null);
-    expect(config.level).toBe(6);
+    expect(config.level).toBe(7);
     expect(config.label).toBe('Consulente');
   });
 
   it('retorna config de Consulente como fallback para undefined', () => {
     const config = getRoleConfig(undefined);
-    expect(config.level).toBe(6);
+    expect(config.level).toBe(7);
     expect(config.label).toBe('Consulente');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// isProjectlessRole
+// ---------------------------------------------------------------------------
+describe('isProjectlessRole', () => {
+  it.each([
+    'Curador Mestre',
+    'Coordenador Científico',
+    'Taxonomista Sênior',
+    'Colaborador de Plantio',
+    'Consulente',
+  ] as const)('retorna true para %s', (role) => {
+    expect(isProjectlessRole(role)).toBe(true);
+  });
+
+  it.each([
+    'Gestor de Acervo',
+    'Taxonomista de Campo',
+    '',
+  ] as const)('retorna false para %s', (role) => {
+    expect(isProjectlessRole(role)).toBe(false);
   });
 });
 
@@ -153,13 +206,13 @@ describe('getRoleConfig', () => {
 // ROLES_LIST
 // ---------------------------------------------------------------------------
 describe('ROLES_LIST', () => {
-  it('tem exatamente 6 itens', () => {
-    expect(ROLES_LIST).toHaveLength(6);
+  it('tem exatamente 7 itens', () => {
+    expect(ROLES_LIST).toHaveLength(7);
   });
 
-  it('está ordenado por level crescente (primeiro level 1, último level 6)', () => {
+  it('está ordenado por level crescente (primeiro level 1, último level 7)', () => {
     expect(ROLES_LIST[0].level).toBe(1);
-    expect(ROLES_LIST[ROLES_LIST.length - 1].level).toBe(6);
+    expect(ROLES_LIST[ROLES_LIST.length - 1].level).toBe(7);
   });
 
   it('é estritamente crescente em cada posição', () => {

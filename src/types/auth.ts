@@ -4,6 +4,7 @@ export type UserRole =
     | 'Gestor de Acervo'
     | 'Taxonomista Sênior'
     | 'Taxonomista de Campo'
+    | 'Colaborador de Plantio'
     | 'Consulente';
 
 export interface UserProfile {
@@ -25,7 +26,7 @@ export interface RoleConfig {
 }
 
 // TAREFA 1: Configuração de Pesos e Cores
-// Níveis: 1 (maior autoridade) a 6 (menor autoridade)
+// Níveis: 1 (maior autoridade) a 7 (menor autoridade)
 export const ROLES_CONFIG: Record<UserRole, RoleConfig> = {
     'Curador Mestre': {
         level: 1,
@@ -62,8 +63,15 @@ export const ROLES_CONFIG: Record<UserRole, RoleConfig> = {
         bgColor: '#E3F2FD',
         isGlobal: false,
     },
-    'Consulente': {
+    'Colaborador de Plantio': {
         level: 6,
+        label: 'Colaborador de Plantio',
+        color: '#1a3a1f',
+        bgColor: '#dcebe0',
+        isGlobal: false,
+    },
+    'Consulente': {
+        level: 7,
         label: 'Consulente',
         color: '#616161',
         bgColor: '#F5F5F5',
@@ -75,10 +83,10 @@ export const isUserRole = (role: unknown): role is UserRole => {
   return typeof role === 'string' && role in ROLES_CONFIG;
 };
 
-// Helper: Obter o nível numérico de um cargo (1 = maior, 6 = menor)
+// Helper: Obter o nível numérico de um cargo (1 = maior, 7 = menor)
 export const getRoleLevel = (role?: string | null): number => {
-  if (!role || !isUserRole(role)) return 6; // Sem cargo = menor nível
-  return ROLES_CONFIG[role]?.level ?? 6;
+  if (!role || !isUserRole(role)) return 7; // Sem cargo = menor nível
+  return ROLES_CONFIG[role]?.level ?? 7;
 };
 
 // TAREFA 3: Lógica de Promoção/Rebaixamento
@@ -92,7 +100,7 @@ export const canManage = (myRole?: string | null, targetRole?: string | null): b
 
 // Helper: Verifica se o cargo tem pelo menos o nível mínimo exigido
 // Exemplo: hasMinLevel('Gestor de Acervo', 4) = true (4 <= 4)
-export const hasMinLevel = (role?: string | null, minLevel: number = 6): boolean => {
+export const hasMinLevel = (role?: string | null, minLevel: number = 7): boolean => {
   return getRoleLevel(role) <= minLevel;
 };
 
@@ -136,5 +144,15 @@ export const GLOBAL_ROLES: UserRole[] = ['Curador Mestre', 'Coordenador Científ
 export const isGlobalRole = (role: UserRole | ''): boolean => {
   if (!role) return false;
   return GLOBAL_ROLES.includes(role as UserRole);
+};
+
+// Helper para verificar se o cargo não possui vínculo com projeto/herbário (local_id = null)
+export const isProjectlessRole = (role: UserRole | ''): boolean => {
+  if (!role) return false;
+  return (
+    GLOBAL_ROLES.includes(role as UserRole) ||
+    role === 'Colaborador de Plantio' ||
+    role === 'Consulente'
+  );
 };
 

@@ -2,11 +2,15 @@ import { LayoutDashboard, Users, Leaf, TreeDeciduous, MapPin, LogOut, MapPinned,
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../contexts/authContext';
 import { hasMinLevel, ROLES_CONFIG } from '../../types/auth';
-import { FAMILIES_MANAGEMENT_ROLES } from '../../routes/roleConstants';
+import {
+    ADMIN_PANEL_ROLES,
+    FAMILIES_MANAGEMENT_ROLES,
+    PLANTING_COLLABORATOR_ROLES,
+} from '../../routes/roleConstants';
 import logoIcon from '../../assets/icon.png';
 
 // TAREFA 2: Restrição de Páginas por Nível
-// Níveis: 1=Curador, 2=Coordenador, 3=TaxSênior, 4=Gestor, 5=TaxCampo, 6=Consulente
+// Níveis: 1=Curador, 2=Coordenador, 3=TaxSênior, 4=Gestor, 5=TaxCampo, 6=Colaborador de Plantio, 7=Consulente
 interface MenuItem {
     label: string;
     path: string;
@@ -23,7 +27,19 @@ const MENU_ITEMS: MenuItem[] = [
         label: 'Visão Geral',
         path: '/',
         icon: LayoutDashboard,
-        minLevel: 5, // Curador(1), Coord(2), TaxSênior(3), Gestor(4), TaxCampo(5)
+        allowedRoles: ADMIN_PANEL_ROLES,
+    },
+    {
+        label: 'Meus Plantios',
+        path: '/meus-plantios',
+        icon: Sprout,
+        allowedRoles: PLANTING_COLLABORATOR_ROLES,
+    },
+    {
+        label: 'Mapa de Reflorestamento',
+        path: '/mapa-reflorestamento',
+        icon: MapPinned,
+        allowedRoles: PLANTING_COLLABORATOR_ROLES,
     },
     {
         label: 'Famílias',

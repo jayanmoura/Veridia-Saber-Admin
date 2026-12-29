@@ -211,6 +211,13 @@ describe('Users Page RBAC', () => {
       });
     });
 
+    it('Gestor de Acervo não vê Colaborador de Plantio como opção no select de cargo', async () => {
+      await renderEditModal('Gestor de Acervo');
+
+      const select = screen.getByLabelText('Cargo');
+      expect(within(select as HTMLElement).queryByText(/Colaborador de Plantio/i)).not.toBeInTheDocument();
+    });
+
     it('Curador Mestre vê todos os cargos habilitados exceto o próprio (nível igual)', async () => {
       await renderEditModal('Curador Mestre');
       const select = screen.getByLabelText('Cargo');
@@ -223,6 +230,7 @@ describe('Users Page RBAC', () => {
         'Taxonomista Sênior',
         'Gestor de Acervo',
         'Taxonomista de Campo',
+        'Colaborador de Plantio',
         'Consulente',
       ];
 
@@ -386,6 +394,66 @@ describe('Users Page RBAC', () => {
       await waitFor(() => {
         expect(mockUpdate).toHaveBeenCalledWith({
           role: 'Consulente',
+          local_id: null,
+        });
+      });
+      expect(mockEq).toHaveBeenCalledWith('id', 'target-edit');
+    });
+
+    it('editar para Colaborador de Plantio desabilita o seletor de projeto e envia local_id null', async () => {
+      mockUseAuth.mockReturnValue({
+        profile: { id: 'curador-1', role: 'Curador Mestre' as UserRole, local_id: null },
+      });
+
+      mockSupabaseResponse('profiles', 'select', {
+        data: [
+          {
+            id: 'target-edit',
+            role: 'Taxonomista de Campo' as UserRole,
+            full_name: 'Alvo Colaborador',
+            email: 'colab@test.com',
+            avatar_url: null,
+            local_id: 10,
+          },
+        ],
+        error: null,
+      });
+
+      mockSupabaseResponse('locais', 'select', {
+        data: [{ id: 10, nome: 'Projeto 10' }],
+        error: null,
+      });
+
+      const mockEq = vi.fn().mockResolvedValue({ data: null, error: null });
+      const mockUpdate = vi.fn().mockReturnValue({ eq: mockEq });
+      const baseFrom = (supabase.from as Mock).getMockImplementation()!;
+      (supabase.from as Mock).mockImplementation((table: string) => {
+        const builder = baseFrom(table);
+        if (table === 'profiles') {
+          builder.update = mockUpdate;
+        }
+        return builder;
+      });
+
+      render(<Users />);
+
+      const row = await screen.findByText('Alvo Colaborador');
+      const tr = row.closest('tr')!;
+      fireEvent.click(within(tr).getByTitle('Editar Cargo'));
+
+      const roleSelect = await screen.findByLabelText('Cargo');
+      fireEvent.change(roleSelect, { target: { value: 'Colaborador de Plantio' } });
+
+      const semVinculoOption = await screen.findByText('Sem vínculo com projeto');
+      const projectSelect = semVinculoOption.closest('select') as HTMLSelectElement;
+      expect(projectSelect.disabled).toBe(true);
+
+      const saveBtn = screen.getByRole('button', { name: /Salvar Alterações/i });
+      fireEvent.click(saveBtn);
+
+      await waitFor(() => {
+        expect(mockUpdate).toHaveBeenCalledWith({
+          role: 'Colaborador de Plantio',
           local_id: null,
         });
       });

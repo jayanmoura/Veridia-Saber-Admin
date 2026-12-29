@@ -5,9 +5,17 @@ export const ADMIN_PANEL_ROLES = [
   'Coordenador Científico',
   'Taxonomista Sênior',
   'Gestor de Acervo',
-  'Taxonomista de Campo'
+  'Taxonomista de Campo',
+  'Colaborador de Plantio'
 ] as const;
 export const GLOBAL_MANAGEMENT_ROLES = ['Curador Mestre', 'Coordenador Científico'] as const;
+export const VIZINHANCA_ADMIN_ROLES = ['Curador Mestre', 'Coordenador Científico'] as const;
+export const PLANTING_COLLABORATOR_ROLES = ['Colaborador de Plantio'] as const;
+export const REFORESTATION_MAP_ROLES = [
+  'Curador Mestre',
+  'Coordenador Científico',
+  'Colaborador de Plantio'
+] as const;
 export const FAMILIES_MANAGEMENT_ROLES = [
   'Curador Mestre',
   'Coordenador Científico',

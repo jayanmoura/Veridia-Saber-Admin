@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/authContext';
@@ -16,9 +16,12 @@ import {
     Globe,
     BarChart3,
     Map as MapIcon,
-    Eye
+    Eye,
+    TreePine,
+    UserCheck
 } from 'lucide-react';
 import type { AuditLog, GlobalStats } from '../../hooks';
+import { vizinhancaRepo } from '../../services/vizinhancaRepo';
 
 interface GlobalAdminViewProps {
     stats: GlobalStats;
@@ -44,8 +47,30 @@ export function GlobalAdminView({ stats, recentLogs, loading }: GlobalAdminViewP
     const navigate = useNavigate();
     const [showAccessDeniedModal, setShowAccessDeniedModal] = useState(false);
     const [isAnalyticsModalOpen, setIsAnalyticsModalOpen] = useState(false);
+    const [pendingVizinhanca, setPendingVizinhanca] = useState<{ solicitacoes: number; plantios: number }>({
+        solicitacoes: 0,
+        plantios: 0,
+    });
 
     const isGlobalAdmin = profile?.role === 'Curador Mestre' || profile?.role === 'Coordenador Científico';
+
+    useEffect(() => {
+        if (!isGlobalAdmin) return;
+        let cancelled = false;
+        vizinhancaRepo
+            .countPendingCounts()
+            .then((counts) => {
+                if (!cancelled) {
+                    setPendingVizinhanca(counts);
+                }
+            })
+            .catch(() => {
+                // Silencioso para não bloquear a visão geral caso haja indisponibilidade temporária
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [isGlobalAdmin]);
 
     const handleAuditClick = () => {
         if (profile?.role === 'Curador Mestre') {
@@ -77,16 +102,16 @@ export function GlobalAdminView({ stats, recentLogs, loading }: GlobalAdminViewP
                         Gestão Detalhada
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        {profile?.role === 'Curador Mestre' && (
+                        {isGlobalAdmin && (
                             <NavLink
-                                to="/conteudo-didatico"
-                                className="flex flex-col items-center justify-center p-6 bg-emerald-50 border border-emerald-100 rounded-xl hover:shadow-md transition-colors group"
+                                to="/conteudo"
+                                className="flex flex-col items-center justify-center p-6 bg-forest-50 border border-forest-200 rounded-xl hover:shadow-md transition-colors group"
                             >
                                 <div className="p-3 bg-white rounded-full mb-3 group-hover:scale-110 transition-transform">
-                                    <BookOpen className="text-emerald-600" size={24} />
+                                    <BookOpen className="text-forest-800" size={24} />
                                 </div>
-                                <h4 className="font-semibold text-gray-800">Conteúdo do App</h4>
-                                <p className="text-xs text-center text-gray-500 mt-1">Gerenciar textos educativos</p>
+                                <h4 className="font-semibold text-neutral-950">Conteúdo</h4>
+                                <p className="text-xs text-center text-neutral-700 mt-1">Conteúdo didático e Vizinhança Verde</p>
                             </NavLink>
                         )}
 
@@ -136,6 +161,42 @@ export function GlobalAdminView({ stats, recentLogs, loading }: GlobalAdminViewP
                                     </div>
                                     <h4 className="font-semibold text-gray-800">Inspecionar Espécimes</h4>
                                     <p className="text-xs text-center text-gray-500 mt-1">Revisar ocorrências e emitir relatórios</p>
+                                </NavLink>
+
+                                <NavLink
+                                    to="/vizinhanca-verde/painel"
+                                    className="relative flex flex-col items-center justify-center p-6 bg-forest-50 border border-forest-200 rounded-xl hover:shadow-md transition-colors group"
+                                >
+                                    {pendingVizinhanca.plantios > 0 && (
+                                        <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[11px] font-bold bg-earth-200 text-earth-800 border border-earth-600/20">
+                                            {pendingVizinhanca.plantios}
+                                        </span>
+                                    )}
+                                    <div className="p-3 bg-white rounded-full mb-3 group-hover:scale-110 transition-transform">
+                                        <TreePine className="text-forest-800" size={24} />
+                                    </div>
+                                    <h4 className="font-semibold text-neutral-950">Vizinhança Verde</h4>
+                                    <p className="text-xs text-center text-neutral-700 mt-1">
+                                        Regiões, moderação e Mapa de Reflorestamento
+                                    </p>
+                                </NavLink>
+
+                                <NavLink
+                                    to="/vizinhanca-verde/solicitacoes"
+                                    className="relative flex flex-col items-center justify-center p-6 bg-earth-50 border border-earth-200 rounded-xl hover:shadow-md transition-colors group"
+                                >
+                                    {pendingVizinhanca.solicitacoes > 0 && (
+                                        <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-xs font-bold bg-earth-200 text-earth-800 border border-earth-600/20">
+                                            {pendingVizinhanca.solicitacoes}
+                                        </span>
+                                    )}
+                                    <div className="p-3 bg-white rounded-full mb-3 group-hover:scale-110 transition-transform">
+                                        <UserCheck className="text-earth-800" size={24} />
+                                    </div>
+                                    <h4 className="font-semibold text-neutral-950">Solicitações de Plantio</h4>
+                                    <p className="text-xs text-center text-neutral-700 mt-1">
+                                        Aprovar colaboradores de plantio
+                                    </p>
                                 </NavLink>
 
                                 <button

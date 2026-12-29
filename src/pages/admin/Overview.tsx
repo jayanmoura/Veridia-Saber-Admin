@@ -10,7 +10,8 @@ import {
     GlobalAdminView,
     LocalAdminView,
     SeniorView,
-    FieldTaxonomistView
+    FieldTaxonomistView,
+    PlantingCollaboratorView
 } from '../../components/Overview';
 
 export default function Overview() {
@@ -19,6 +20,7 @@ export default function Overview() {
         isLocalAdmin,
         isSenior,
         isFieldTaxonomist,
+        isPlantingCollaborator,
         stats,
         recentLogs,
         recentWork,
@@ -82,6 +84,10 @@ export default function Overview() {
                 refetch={refetch}
             />
         );
+    }
+
+    if (isPlantingCollaborator) {
+        return <PlantingCollaboratorView />;
     }
 
     return <Navigate to='/unauthorized' replace />;
